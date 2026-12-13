@@ -12,14 +12,16 @@ const DARK = '#05080d';
 const LIGHT = '#eef3f7';
 
 /**
- * @param {{ app: string, themeKey?: string, storagePrefix?: string }} options
+ * @param {{ app: string, themeKey?: string, storagePrefix?: string, defaultDesign?: string }} options
  *   app : identifiant court de l'app ; themeKey (défaut « <app>-theme ») et storagePrefix (défaut « <app> »)
+ *   defaultDesign : thème de design tant que l'appareil n'en a pas choisi (défaut « vibe » ; « legacy » pour une app
+ *   dont les utilisateurs gardent l'ancien design et passent à Vibe Design à la demande)
  *   gardent les préférences déjà enregistrées quand une app existante passe au design system.
  * @returns {import('vite').Plugin}
  */
-export function vibeDesign({ app, themeKey = `${app}-theme`, storagePrefix = app }) {
+export function vibeDesign({ app, themeKey = `${app}-theme`, storagePrefix = app, defaultDesign = 'vibe' }) {
   const boot = `(function(){var d=document.documentElement;d.dataset.vibeTheme=${JSON.stringify(themeKey)};d.dataset.vibeStore=${JSON.stringify(storagePrefix)};`
-    + `try{d.dataset.design=localStorage.getItem(${JSON.stringify(`${storagePrefix}:design`)})||'vibe'}catch(e){d.dataset.design='vibe'}`
+    + `d.dataset.designDefault=${JSON.stringify(defaultDesign)};try{d.dataset.design=localStorage.getItem(${JSON.stringify(`${storagePrefix}:design`)})||${JSON.stringify(defaultDesign)}}catch(e){d.dataset.design=${JSON.stringify(defaultDesign)}}`
     + `try{var p=localStorage.getItem(${JSON.stringify(themeKey)})||'system';var k=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);`
     + `d.dataset.theme=k?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',k?'${DARK}':'${LIGHT}')}catch(e){d.dataset.theme='dark'}})();`;
   // un fichier à part plutôt qu'un script en ligne : les apps interdisent les scripts en ligne (CSP script-src 'self')

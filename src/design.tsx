@@ -1,4 +1,4 @@
-// Thème de design : Vibe Design (par défaut) ou un thème historique propre à l'app (ex. « legacy »).
+// Thème de design : Vibe Design ou un thème historique propre à l'app (ex. « legacy ») ; le défaut est l'option defaultDesign du plugin.
 // Indépendant du mode clair / sombre ; le choix reste sur l'appareil.
 import { useSyncExternalStore } from 'react';
 import { storeKey } from './config';
@@ -8,10 +8,11 @@ export type Design = 'vibe' | (string & {});
 const listeners = new Set<() => void>();
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
-export const getDesign = (): Design => document.documentElement.dataset.design || 'vibe';
+const fallback = (): Design => document.documentElement.dataset.designDefault || 'vibe';
+export const getDesign = (): Design => document.documentElement.dataset.design || fallback();
 
 export function setDesign(d: Design) {
-  if (d === 'vibe') localStorage.removeItem(storeKey('design')); else localStorage.setItem(storeKey('design'), d);
+  if (d === fallback()) localStorage.removeItem(storeKey('design')); else localStorage.setItem(storeKey('design'), d);
   document.documentElement.dataset.design = d;
   listeners.forEach((l) => l());
 }

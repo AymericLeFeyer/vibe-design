@@ -18,7 +18,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.1.0/vibe-design-1.1.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.2.0/vibe-design-1.2.0.tgz
 ```
 
 `vite.config.ts` :
@@ -46,7 +46,7 @@ Dépendances attendues côté app : React 19, react-router, @tanstack/react-quer
 
 Une app déjà utilisée par d'autres peut proposer son ancien design à côté de Vibe Design :
 
-- le plugin pose `data-design` sur `<html>` (« vibe » par défaut, ou la valeur gardée sur l'appareil) ;
+- le plugin pose `data-design` sur `<html>` : la valeur gardée sur l'appareil, sinon `defaultDesign` (« vibe » par défaut ; People met `defaultDesign: 'legacy'` pour que ses utilisateurs passent à Vibe Design à la demande) ;
 - `useDesign()` / `setDesign('legacy')` et `DesignPicker` (« Thème Vibe Design » / « Thème Legacy ») changent de design ;
 - les styles de base de Vibe Design ne s'appliquent qu'au thème Vibe Design ; l'app met ses anciens tokens, polices
   (`--font-body`, `--font-head`) et styles de base sous `:root[data-design='legacy']`, et peut rebrancher ses tokens
