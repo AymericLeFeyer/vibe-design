@@ -9,18 +9,21 @@ export type Tone = 'good' | 'ok' | 'warn' | 'bad' | 'none';
 export const STATUS: Record<Tone, string> = { good: 'var(--good)', ok: 'var(--good)', warn: 'var(--warn)', bad: 'var(--bad)', none: 'var(--faint)' };
 export const STATUS_WORD: Record<Tone, string> = { good: 'Bien', ok: 'Normal', warn: 'À surveiller', bad: 'Alerte', none: 'Pas de donnée' };
 
-/** Ferme au clic en dehors et à Échap. */
+/**
+ * Ferme au clic en dehors et à Échap. Sur « click » (pas « pointerdown ») : le clic qui ferme une carte atteint d'abord
+ * sa cible, même si la fermeture fait bouger la page (sinon une carte ouverte ailleurs « mangeait » ce clic).
+ */
 export function useDismiss<T extends HTMLElement>(open: boolean, close: () => void) {
   const ref = useRef<T>(null);
   const cb = useRef(close);
   cb.current = close;
   useEffect(() => {
     if (!open) return;
-    const down = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) cb.current(); };
+    const down = (e: MouseEvent) => { if (ref.current && e.target instanceof Node && e.target.isConnected && !ref.current.contains(e.target)) cb.current(); };
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') cb.current(); };
-    document.addEventListener('pointerdown', down);
+    document.addEventListener('click', down);
     document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); };
+    return () => { document.removeEventListener('click', down); document.removeEventListener('keydown', key); };
   }, [open]);
   return ref;
 }
@@ -150,7 +153,7 @@ export interface IndexItem {
 }
 
 /**
- * « Indices » : des cadrans sur 3 colonnes, sans texte dessous ; un clic sur un cadran ouvre à leur place sa carte HUD
+ * « Indices » : des cadrans sur 3 colonnes, sans texte dessous ; un clic sur un cadran ouvre par-dessus sa carte HUD (le bloc peut grandir, jamais rétrécir)
  * (comme les pastilles « En bref ») qui explique le calcul du score ; la croix, Échap ou un clic ailleurs la referment.
  */
 export function Indices({ items, size = 104 }: { items: IndexItem[]; size?: number }) {
@@ -158,24 +161,24 @@ export function Indices({ items, size = 104 }: { items: IndexItem[]; size?: numb
   const box = useDismiss<HTMLDivElement>(open !== null, () => setOpen(null));
   const it = items.find((i) => i.key === open);
   return (
-    <div ref={box}>
-      {it ? (
-        <HudPop title={it.title ?? it.label} color={it.color} onClose={() => setOpen(null)} className="w-full max-w-none">
+    <div ref={box} className="grid">
+      {/* cadrans et carte dans la même case : la carte prend au moins la place des cadrans (le bloc ne rétrécit jamais), plus si son texte est long */}
+      <div className={cx('grid grid-cols-3 gap-x-2 gap-y-3 [grid-area:1/1]', it && 'invisible')} aria-hidden={!!it}>
+        {items.map((i) => (
+          <button key={i.key} type="button" title={`${i.label} : comment c'est calculé`} onClick={() => setOpen(i.key)} tabIndex={it ? -1 : 0}
+            className="rounded-md transition hover:bg-panel-2/60 focus-visible:bg-panel-2/60">
+            <Gauge label={i.label} value={i.value} color={i.color} size={size} display={i.display} />
+          </button>
+        ))}
+      </div>
+      {it && (
+        <HudPop title={it.title ?? it.label} color={it.color} onClose={() => setOpen(null)} className="w-auto max-w-none [grid-area:1/1]">
           <div className="mb-2 flex items-baseline gap-2">
             <span className="num text-3xl font-semibold" style={{ color: it.color }}>{it.display ?? (it.value == null ? '—' : Math.round(it.value))}</span>
             {it.display == null && it.value != null && <span className="text-[11px] text-muted">/ 100</span>}
           </div>
           <div className="space-y-2 text-[12.5px] leading-snug text-muted [&_b]:font-semibold [&_b]:text-text">{it.explain}</div>
         </HudPop>
-      ) : (
-        <div className="grid grid-cols-3 gap-x-2 gap-y-3">
-          {items.map((i) => (
-            <button key={i.key} type="button" title={`${i.label} : comment c'est calculé`} onClick={() => setOpen(i.key)}
-              className="rounded-md transition hover:bg-panel-2/60 focus-visible:bg-panel-2/60">
-              <Gauge label={i.label} value={i.value} color={i.color} size={size} display={i.display} />
-            </button>
-          ))}
-        </div>
       )}
     </div>
   );
