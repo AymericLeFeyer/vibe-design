@@ -131,11 +131,16 @@
   .chip { @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-mono; }
 }
 
+/* ligne de balayage : à poser dans un cadre positionné (absolute inset-0 overflow-hidden) ; elle part au-dessus
+   du cadre et le traverse en entier, quelle que soit sa hauteur, avant de repartir */
 .scanline {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--hud) 18%, transparent), transparent);
   animation: scan 4s linear infinite;
 }
-@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
+@keyframes scan { from { top: 0; transform: translateY(-100%); } to { top: 100%; transform: none; } }
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 .pulse { animation: pulse-dot 1.6s ease-in-out infinite; }
 

@@ -8,4 +8,4 @@ export { useWidth, useTip, TipBox } from './chart';
 export { dayLabel, shortDate, longDate, dur, clock, fmt, pct, ago, cx, addDays } from './format';
 export { storeKey, themeKey } from './config';
 export { useDesign, setDesign, getDesign, DesignPicker, type Design } from './design';
-export { HudPop, HudStat, StatusDot, Gauge, BriefTag, ScanBackdrop, useDismiss, STATUS, STATUS_WORD, type Tone as HudTone } from './hud';
+export { HudPop, HudStat, StatusDot, Gauge, Indices, type IndexItem, BriefTag, ScanBackdrop, useDismiss, STATUS, STATUS_WORD, type Tone as HudTone } from './hud';

@@ -16,6 +16,8 @@ export interface NavItem {
   end?: boolean;
   /** sur téléphone : dans la barre du bas (défaut), en icône dans l'en-tête, ou dans le menu « Plus » de la barre du bas */
   mobile?: 'bar' | 'header' | 'more';
+  /** barre latérale : en bas de la liste, juste au-dessus du bloc des sources (Réglages) */
+  bottom?: boolean;
   /** sous-pages, affichées sous l'entrée quand on est dans sa section (et en pastilles en haut de page sur téléphone) */
   children?: Omit<NavItem, 'children' | 'end'>[];
 }
@@ -52,8 +54,8 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
           </div>
         </div>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3" aria-label="Navigation principale">
-          {nav.map((n) => (
-            <div key={n.to} className="flex flex-col gap-0.5">
+          {[...nav.filter((n) => !n.bottom), ...nav.filter((n) => n.bottom)].map((n, i, all) => (
+            <div key={n.to} className={cx('flex flex-col gap-0.5', n.bottom && !all[i - 1]?.bottom && 'mt-auto pt-3')}>
               <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
                 <n.icon size={16} strokeWidth={1.8} />
                 {n.label}

@@ -1,6 +1,6 @@
 // Pièces « HUD » des centres de contrôle : fenêtre projetée (// TITRE, crochets, état), mesure, pastille d'état,
 // cadran d'indice (0–100) et fermeture au clic en dehors. Mêmes rendus dans toutes les apps.
-import { useEffect, useRef, type CSSProperties, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ComponentType, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { cx } from './format';
 
@@ -138,5 +138,45 @@ export function ScanBackdrop({ label }: { label?: string }) {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden"><div className="scanline h-24 w-full" /></div>
       {label && <div className="label absolute left-4 top-3 z-10 !text-hud/80">{label}</div>}
     </>
+  );
+}
+
+export interface IndexItem {
+  key: string; label: string; value: number | null | undefined; color: string; display?: string;
+  /** titre de la carte (défaut : le libellé) */
+  title?: string;
+  /** la carte au clic : ce que mesure l'indice et comment il est calculé, avec les chiffres du moment */
+  explain: ReactNode;
+}
+
+/**
+ * « Indices » : des cadrans sur 3 colonnes, sans texte dessous ; un clic sur un cadran ouvre à leur place sa carte HUD
+ * (comme les pastilles « En bref ») qui explique le calcul du score ; la croix, Échap ou un clic ailleurs la referment.
+ */
+export function Indices({ items, size = 104 }: { items: IndexItem[]; size?: number }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const box = useDismiss<HTMLDivElement>(open !== null, () => setOpen(null));
+  const it = items.find((i) => i.key === open);
+  return (
+    <div ref={box}>
+      {it ? (
+        <HudPop title={it.title ?? it.label} color={it.color} onClose={() => setOpen(null)} className="w-full max-w-none">
+          <div className="mb-2 flex items-baseline gap-2">
+            <span className="num text-3xl font-semibold" style={{ color: it.color }}>{it.display ?? (it.value == null ? '—' : Math.round(it.value))}</span>
+            {it.display == null && it.value != null && <span className="text-[11px] text-muted">/ 100</span>}
+          </div>
+          <div className="space-y-2 text-[12.5px] leading-snug text-muted [&_b]:font-semibold [&_b]:text-text">{it.explain}</div>
+        </HudPop>
+      ) : (
+        <div className="grid grid-cols-3 gap-x-2 gap-y-3">
+          {items.map((i) => (
+            <button key={i.key} type="button" title={`${i.label} : comment c'est calculé`} onClick={() => setOpen(i.key)}
+              className="rounded-md transition hover:bg-panel-2/60 focus-visible:bg-panel-2/60">
+              <Gauge label={i.label} value={i.value} color={i.color} size={size} display={i.display} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
