@@ -1,9 +1,9 @@
 // Cadre d'app : barre latérale (ordinateur), en-tête et barre du bas (téléphone), état des sources.
-import { useState, type ComponentType, type ReactNode } from 'react';
-import { NavLink, Outlet } from 'react-router';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { RefreshCw } from 'lucide-react';
+import { Menu, RefreshCw, X } from 'lucide-react';
 import { ago, cx } from './format';
 import { ThemeToggle } from './theme';
 
@@ -14,20 +14,33 @@ export interface NavItem {
   short?: string;
   icon: ComponentType<{ size?: number; strokeWidth?: number }>;
   end?: boolean;
-  /** sur téléphone : dans la barre du bas (défaut) ou en icône dans l'en-tête */
-  mobile?: 'bar' | 'header';
+  /** sur téléphone : dans la barre du bas (défaut), en icône dans l'en-tête, ou dans le menu « Plus » de la barre du bas */
+  mobile?: 'bar' | 'header' | 'more';
+  /** sous-pages, affichées sous l'entrée quand on est dans sa section (et en pastilles en haut de page sur téléphone) */
+  children?: Omit<NavItem, 'children' | 'end'>[];
 }
 
 export interface Brand { name: string; tagline: string; icon: string }
 
 /**
- * La mise en page de toutes les apps. Les pages s'affichent dans <Outlet /> (routes imbriquées).
+ * La mise en page de toutes les apps. Les pages s'affichent dans `children`, ou dans <Outlet /> (routes imbriquées).
  * `sidebar` : bloc d'état en bas de la barre latérale (sources, position…), au-dessus du thème.
  * `actions` : boutons de l'en-tête sur téléphone (rafraîchir…).
+ * `more` : contenu ajouté sous les liens du menu « Plus » sur téléphone (réglages d'affichage, déconnexion…).
  */
-export function AppShell({ brand, nav, sidebar, actions }: { brand: Brand; nav: NavItem[]; sidebar?: ReactNode; actions?: ReactNode }) {
+export function AppShell({ brand, nav, sidebar, actions, more, children }: {
+  brand: Brand; nav: NavItem[]; sidebar?: ReactNode; actions?: ReactNode; more?: ReactNode; children?: ReactNode;
+}) {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [pathname]);
   const bar = nav.filter((n) => (n.mobile ?? 'bar') === 'bar');
   const header = nav.filter((n) => n.mobile === 'header');
+  const extra = nav.filter((n) => n.mobile === 'more');
+  const inside = (n: NavItem) => n.to !== '/' && (pathname === n.to || pathname.startsWith(n.to + '/'));
+  const section = nav.find((n) => n.children?.length && inside(n));
+  const sideLink = (active: boolean, sub?: boolean) => cx('group flex items-center gap-3 rounded-md px-3 text-sm transition', sub ? 'py-1.5 pl-10 text-[13px]' : 'py-2',
+    active ? 'bg-hud/10 text-hud shadow-[inset_2px_0_0_var(--hud)]' : 'text-muted hover:bg-panel-2 hover:text-text');
   return (
     <div className="min-h-dvh md:pl-56">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-56 flex-col border-r border-line bg-overlay/90 pt-[env(safe-area-inset-top)] backdrop-blur md:flex">
@@ -38,14 +51,17 @@ export function AppShell({ brand, nav, sidebar, actions }: { brand: Brand; nav: 
             <div className="label mt-1 !text-[9px]">{brand.tagline}</div>
           </div>
         </div>
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3">
-          {nav.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end}
-              className={({ isActive }) => cx('group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition',
-                isActive ? 'bg-hud/10 text-hud shadow-[inset_2px_0_0_var(--hud)]' : 'text-muted hover:bg-panel-2 hover:text-text')}>
-              <Icon size={16} strokeWidth={1.8} />
-              {label}
-            </NavLink>
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3" aria-label="Navigation principale">
+          {nav.map((n) => (
+            <div key={n.to} className="flex flex-col gap-0.5">
+              <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
+                <n.icon size={16} strokeWidth={1.8} />
+                {n.label}
+              </NavLink>
+              {section === n && n.children!.map((c) => (
+                <NavLink key={c.to} to={c.to} className={({ isActive }) => sideLink(isActive, true)}>{c.label}</NavLink>
+              ))}
+            </div>
           ))}
         </nav>
         <div className="space-y-2 border-t border-line px-5 py-4 text-[11px] text-muted">
@@ -70,10 +86,20 @@ export function AppShell({ brand, nav, sidebar, actions }: { brand: Brand; nav: 
       </header>
 
       <main className="mx-auto max-w-[1400px] px-3 pb-28 pt-5 md:px-8 md:pb-10 md:pt-8">
-        <Outlet />
+        {section && (
+          <nav className="-mx-3 mb-4 flex gap-1.5 overflow-x-auto px-3 md:hidden" aria-label={section.label}>
+            {section.children!.map((c) => (
+              <NavLink key={c.to} to={c.to} className={({ isActive }) => cx('flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] transition',
+                isActive ? 'border-hud/60 bg-hud/10 text-hud' : 'border-line text-muted')}>
+                <c.icon size={14} />{c.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+        {children ?? <Outlet />}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-overlay/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-overlay/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="Navigation">
         {bar.map(({ to, label, short, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end}
             className={({ isActive }) => cx('flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2 text-[10px]', isActive ? 'text-hud' : 'text-muted')}>
@@ -81,7 +107,29 @@ export function AppShell({ brand, nav, sidebar, actions }: { brand: Brand; nav: 
             <span className="max-w-full truncate">{short ?? label}</span>
           </NavLink>
         ))}
+        {(extra.length > 0 || more) && (
+          <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2 text-[10px] text-muted">
+            <Menu size={19} strokeWidth={1.8} />Plus
+          </button>
+        )}
       </nav>
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm md:hidden" onClick={() => setOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Plus" className="hud-pop relative w-full p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center">
+              <span className="label">Plus</span>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="ml-auto text-muted hover:text-text"><X size={18} /></button>
+            </div>
+            <div className="grid gap-0.5">
+              {extra.map((n) => [n, ...(n.children ?? [])]).flat().map(({ to, label, icon: Icon }) => (
+                <NavLink key={to} to={to} className={({ isActive }) => sideLink(isActive)}><Icon size={16} strokeWidth={1.8} />{label}</NavLink>
+              ))}
+            </div>
+            {more && <div className="mt-3 space-y-3 border-t border-line pt-3">{more}</div>}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

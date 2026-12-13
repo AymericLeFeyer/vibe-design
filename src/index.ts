@@ -7,3 +7,4 @@ export { useTheme, setPref, getPref, ThemePicker, ThemeToggle, VibeToaster, type
 export { useWidth, useTip, TipBox } from './chart';
 export { dayLabel, shortDate, longDate, dur, clock, fmt, pct, ago, cx, addDays } from './format';
 export { storeKey, themeKey } from './config';
+export { useDesign, setDesign, getDesign, DesignPicker, type Design } from './design';

@@ -18,7 +18,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.0.0/vibe-design-1.0.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.1.0/vibe-design-1.1.0.tgz
 ```
 
 `vite.config.ts` :
@@ -41,6 +41,24 @@ plugins: [react(), tailwindcss(), vibeDesign({ app: 'mon-app' })]
 `main.tsx` : `<VibeToaster />` à la place du `Toaster` de sonner. Le plugin pose le thème avant le premier rendu (fichier `/vibe-theme.js`, compatible avec une CSP `script-src 'self'`) : plus besoin de `theme.js` ni des balises `theme-color` / `color-scheme` dans `index.html`.
 
 Dépendances attendues côté app : React 19, react-router, @tanstack/react-query, sonner, lucide-react, Tailwind 4, Vite.
+
+## Garder l'ancien design d'une app (thème Legacy)
+
+Une app déjà utilisée par d'autres peut proposer son ancien design à côté de Vibe Design :
+
+- le plugin pose `data-design` sur `<html>` (« vibe » par défaut, ou la valeur gardée sur l'appareil) ;
+- `useDesign()` / `setDesign('legacy')` et `DesignPicker` (« Thème Vibe Design » / « Thème Legacy ») changent de design ;
+- les styles de base de Vibe Design ne s'appliquent qu'au thème Vibe Design ; l'app met ses anciens tokens, polices
+  (`--font-body`, `--font-head`) et styles de base sous `:root[data-design='legacy']`, et peut rebrancher ses tokens
+  sur ceux de Vibe Design pour le thème Vibe Design (exemple : People 2.0).
+
+Le mode clair / sombre (`data-theme`) est indépendant du thème de design.
+
+## Navigation
+
+`AppShell` accepte des sous-pages (`children` d'une entrée, affichées sous elle dans sa section et en pastilles sur téléphone),
+des entrées rangées dans le menu « Plus » de la barre du bas (`mobile: 'more'`) ou en icône dans l'en-tête (`mobile: 'header'`),
+et les pages en `children` (sinon `<Outlet />`).
 
 ## Changer le design de toutes les apps
 

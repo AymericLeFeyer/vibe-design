@@ -4,6 +4,7 @@
 //   plugins: [react(), tailwindcss(), vibeDesign({ app: 'screen-time' })]
 //
 // - pose le thème (système, sombre ou clair) avant le premier rendu : pas de flash de la mauvaise couleur ;
+// - pose le thème de design choisi (data-design : « vibe » par défaut, ou un thème historique de l'app comme « legacy ») ;
 // - indique aux composants sous quel nom l'app range ses préférences (thème, périodes) sur l'appareil ;
 // - fait passer les sources TypeScript du design system par la compilation de l'app, avec un seul React.
 
@@ -18,6 +19,7 @@ const LIGHT = '#eef3f7';
  */
 export function vibeDesign({ app, themeKey = `${app}-theme`, storagePrefix = app }) {
   const boot = `(function(){var d=document.documentElement;d.dataset.vibeTheme=${JSON.stringify(themeKey)};d.dataset.vibeStore=${JSON.stringify(storagePrefix)};`
+    + `try{d.dataset.design=localStorage.getItem(${JSON.stringify(`${storagePrefix}:design`)})||'vibe'}catch(e){d.dataset.design='vibe'}`
     + `try{var p=localStorage.getItem(${JSON.stringify(themeKey)})||'system';var k=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);`
     + `d.dataset.theme=k?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',k?'${DARK}':'${LIGHT}')}catch(e){d.dataset.theme='dark'}})();`;
   // un fichier à part plutôt qu'un script en ligne : les apps interdisent les scripts en ligne (CSP script-src 'self')
@@ -32,6 +34,8 @@ export function vibeDesign({ app, themeKey = `${app}-theme`, storagePrefix = app
     },
     config: () => ({
       optimizeDeps: { exclude: ['vibe-design'] },
+      // les polices restent des fichiers : une CSP « font-src 'self' » refuse les polices intégrées en data:
+      build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
       resolve: { dedupe: ['react', 'react-dom', 'react-router', '@tanstack/react-query', 'sonner', 'lucide-react'] },
     }),
     transformIndexHtml: () => [
