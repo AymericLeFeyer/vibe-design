@@ -170,6 +170,9 @@
 .hud-corner { position: absolute; width: 9px; height: 9px; border-color: var(--c); pointer-events: none; }
 @keyframes hud-open { from { opacity: 0; transform: scale(.94, .6); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes hud-sweep { to { top: 100%; } }
+/* fermeture : la copie laissée à la place de la carte refait l'ouverture à l'envers */
+.hud-pop.hud-ghost { animation: hud-close .18s cubic-bezier(.5, 0, .8, .2) both; pointer-events: none; }
+@keyframes hud-close { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: scale(.94, .6); filter: blur(3px); } }
 
 /* étiquette posée sur un visuel (scan, carte…) */
 .hud-tag {
@@ -191,6 +194,7 @@
 @media (prefers-reduced-motion: reduce) {
   .scanline, .pulse, .ping, .dash, .hud-pop::after { animation: none; }
   .hud-pop { animation: none; }
+  .hud-ghost { display: none; }
 }
 
 /* texte Markdown (analyses, notes) */

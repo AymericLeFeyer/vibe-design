@@ -63,6 +63,41 @@ export function HudPop({ title, color = 'var(--hud)', tone, word, icon: Icon, on
   );
 }
 
+const where = new WeakMap<Element, DOMRect>();
+let ghosts = false;
+/**
+ * Animation de fermeture des fenêtres HUD (`.hud-pop`), où qu'elles soient : à chaque clic, touche ou survol, la place
+ * des fenêtres ouvertes est notée ; quand une fenêtre quitte la page, une copie inerte reste à cet endroit, refait
+ * l'ouverture à l'envers puis disparaît. Rien à faire dans les apps : AppShell l'installe une fois.
+ */
+export function installHudGhosts() {
+  if (ghosts || typeof document === 'undefined') return;
+  ghosts = true;
+  const note = () => document.querySelectorAll('.hud-pop:not(.hud-ghost)').forEach((el) => where.set(el, el.getBoundingClientRect()));
+  for (const t of ['pointerdown', 'click', 'keydown', 'pointerover', 'pointerout']) document.addEventListener(t, note, true);
+  new MutationObserver((records) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const r of records) r.removedNodes.forEach((n) => {
+      if (!(n instanceof Element) || n.isConnected) return;
+      const pops = n.matches('.hud-pop') ? [n] : [...n.querySelectorAll('.hud-pop')];
+      for (const el of pops) {
+        const rect = where.get(el);
+        if (!rect || !rect.width || el.classList.contains('hud-ghost')) continue;
+        const g = el.cloneNode(true) as HTMLElement;
+        g.classList.add('hud-ghost');
+        g.removeAttribute('role');
+        g.setAttribute('aria-hidden', 'true');
+        g.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+        Object.assign(g.style, { position: 'fixed', inset: 'auto', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, margin: '0', zIndex: '60', maxWidth: 'none' });
+        document.body.appendChild(g);
+        const done = () => g.remove();
+        g.addEventListener('animationend', (e) => { if (e.target === g) done(); });
+        setTimeout(done, 400);
+      }
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
 /** Une mesure dans une fenêtre HUD. */
 export function HudStat({ label, value, color }: { label: string; value: ReactNode; color?: string }) {
   return (

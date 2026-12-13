@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { ChevronDown, Menu, RefreshCw, X } from 'lucide-react';
 import { ago, cx } from './format';
 import { storeKey } from './config';
+import { installHudGhosts } from './hud';
 import { ThemeToggle } from './theme';
 
 export interface NavItem {
@@ -36,6 +37,7 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
 }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  useEffect(installHudGhosts, []);
   useEffect(() => { setOpen(false); }, [pathname]);
   const bar = nav.filter((n) => (n.mobile ?? 'bar') === 'bar');
   const header = nav.filter((n) => n.mobile === 'header');

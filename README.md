@@ -18,7 +18,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.5.0/vibe-design-1.5.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.5.1/vibe-design-1.5.1.tgz
 ```
 
 `vite.config.ts` :
