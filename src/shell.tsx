@@ -1,10 +1,11 @@
 // Cadre d'app : barre latérale (ordinateur), en-tête et barre du bas (téléphone), état des sources.
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useState, type ComponentType, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Menu, RefreshCw, X } from 'lucide-react';
+import { ChevronDown, Menu, RefreshCw, X } from 'lucide-react';
 import { ago, cx } from './format';
+import { storeKey } from './config';
 import { ThemeToggle } from './theme';
 
 export interface NavItem {
@@ -53,7 +54,7 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
             <div className="label mt-1 !text-[9px]">{brand.tagline}</div>
           </div>
         </div>
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3" aria-label="Navigation principale">
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-3" aria-label="Navigation principale">
           {[...nav.filter((n) => !n.bottom), ...nav.filter((n) => n.bottom)].map((n, i, all) => (
             <div key={n.to} className={cx('flex flex-col gap-0.5', n.bottom && !all[i - 1]?.bottom && 'mt-auto pt-3')}>
               <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
@@ -136,16 +137,34 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
   );
 }
 
-/** Titre de section du bas de la barre latérale, avec une action à droite (ex. rafraîchir). */
+/** Les voyants des lignes d'une section remontent jusqu'à son titre. */
+const Report = createContext<((id: string, tone: Tone | null) => void) | null>(null);
+
+/**
+ * Section du bas de la barre latérale (ex. Sources), repliable (repliée par défaut, le choix reste sur l'appareil).
+ * Devant le titre, un voyant résume ses lignes : vert si tout va bien, orange si au moins une est en retard,
+ * rouge si au moins une est en erreur (les sources non branchées ne comptent pas).
+ */
 export function SidebarSection({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  const key = storeKey(`section:${title}`);
+  const [open, setOpen] = useState(() => localStorage.getItem(key) === 'open');
+  const [tones, setTones] = useState<Record<string, Tone | null>>({});
+  const report = useCallback((id: string, tone: Tone | null) => setTones((t) => (t[id] === tone ? t : { ...t, [id]: tone })), []);
+  const all = Object.values(tones).filter((t): t is Tone => !!t && t !== 'off' && t !== 'info');
+  const tone: Tone | null = !all.length ? null : all.includes('bad') ? 'bad' : all.includes('warn') ? 'warn' : 'good';
+  const toggle = () => setOpen((o) => { localStorage.setItem(key, o ? 'closed' : 'open'); return !o; });
   return (
-    <>
+    <Report.Provider value={report}>
       <div className="flex items-center gap-2 pt-1 first:pt-0">
-        <span className="label !text-[9.5px] !text-text/70">{title}</span>
+        <button type="button" onClick={toggle} aria-expanded={open} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+          {tone && <span className={cx('h-2 w-2 shrink-0 rounded-full', DOT[tone], tone !== 'good' && 'pulse')} title={tone === 'good' ? 'Tout va bien' : tone === 'warn' ? 'Au moins une source en retard' : 'Au moins une source en erreur'} />}
+          <span className="label !text-[9.5px] !text-text/70">{title}</span>
+          <ChevronDown size={12} className={cx('text-faint transition-transform', !open && '-rotate-90')} />
+        </button>
         {action && <span className="ml-auto">{action}</span>}
       </div>
-      {children}
-    </>
+      <div className={open ? 'contents' : 'hidden'}>{children}</div>
+    </Report.Provider>
   );
 }
 
@@ -174,6 +193,9 @@ export function SourceRow({ label, at, error, configured = true, stale }: {
 }) {
   const tone: Tone = !configured ? 'off' : error ? 'bad' : at && Date.now() - at < stale ? 'good' : 'warn';
   const text = !configured ? 'non branché' : error ? 'erreur' : at ? ago(at).replace('il y a ', '') : '—';
+  const report = useContext(Report);
+  const id = useId();
+  useEffect(() => { report?.(id, tone); return () => report?.(id, null); }, [report, id, tone]);
   return <StatusRow label={label} value={text} tone={tone} pulse={tone === 'good'} valueClass={error ? 'text-bad' : undefined}
     title={error ? `Erreur : ${error}` : at ? new Date(at).toLocaleString('fr-FR') : undefined} />;
 }
