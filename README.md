@@ -1,8 +1,53 @@
+<div align="center">
+
 # Vibe Design
 
-Le design system commun des apps vibe codées (Health, Screen Time…). Un seul endroit pour changer le style de toutes les apps.
+**Le design system commun des apps vibe codées.**<br/>
+Un seul endroit pour changer le style de toutes les apps : thème « salle de contrôle », fond nuit, filets cyan, chiffres monospace, panneaux à équerres. Sombre et clair, choix système par défaut.
 
-Thème « salle de contrôle » : fond nuit, filets cyan, chiffres monospace, panneaux à équerres. Sombre et clair, choix système par défaut.
+[![Version](https://img.shields.io/github/v/release/AymericLeFeyer/vibe-design?label=version&color=0ea5e9)](https://github.com/AymericLeFeyer/vibe-design/releases/latest)
+![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![Tailwind 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-2b4593?logo=typescript&logoColor=white)
+
+<br/>
+
+<img src=".github/assets/scan-oeil.png" alt="Scan de Screen Time : étiquettes HUD reliées à l’œil, fond quadrillé et ligne de balayage" width="900" />
+
+</div>
+
+## Utilisé par
+
+| App | Ce qu’elle montre | Version |
+|---|---|---|
+| [**People**](https://github.com/AymericLeFeyer/people) | carnet de contacts, anniversaires et Noël | 1.5.2 |
+| [**Health**](https://github.com/AymericLeFeyer/health) | bague connectée, sorties, sommeil, alimentation, poids | 1.5.2 |
+| [**Screen Time**](https://github.com/AymericLeFeyer/screen-time) | temps d’écran du Mac, de l’iPhone, de la PS5 et de Plex | 1.5.2 |
+
+Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.5.2-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
+
+## En images
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src=".github/assets/en-bref.png" alt="Bloc « En bref » : pastilles BriefTag avec icône, état et résumé" /><br/><sub><b>En bref</b> : <code>BriefTag</code>, une pastille par sujet, avec son état (vert, jaune, rouge) et une phrase.</sub></td>
+<td width="50%" valign="top"><img src=".github/assets/hud-pop.png" alt="Fenêtre HUD ouverte au clic sur une pastille" /><br/><sub><b>Fenêtre HUD</b> : <code>HudPop</code>, ouverte au clic sur une pastille, une étiquette ou un point ; elle s’ouvre et se referme comme une projection.</sub></td>
+</tr>
+<tr>
+<td valign="top"><img src=".github/assets/indices.png" alt="Indices : cadrans de 0 à 100" /><br/><sub><b>Indices</b> : <code>Indices</code>, des cadrans <code>Gauge</code> de 0 à 100, sans texte dessous…</sub></td>
+<td valign="top"><img src=".github/assets/indice-carte.png" alt="Carte d’un indice qui explique son calcul" /><br/><sub>… et au clic, la carte qui explique le calcul du score (le bloc peut grandir, jamais rétrécir).</sub></td>
+</tr>
+<tr>
+<td valign="top"><img src=".github/assets/scan-radar.png" alt="Scan radar de People" /><br/><sub><b>Scan</b> : <code>ScanBackdrop</code> (grille et ligne de balayage) et étiquettes <code>.hud-tag</code> ; chaque app dessine son visuel (ici le radar de People).</sub></td>
+<td valign="top"><img src=".github/assets/en-bref-clair.png" alt="En bref en thème clair" /><br/><img src=".github/assets/indices-clair.png" alt="Indices en thème clair" /><br/><sub>Le même rendu en <b>thème clair</b>.</sub></td>
+</tr>
+</table>
+
+<img src=".github/assets/barre-laterale.png" alt="Barre latérale : menu, Réglages en bas, sources repliables avec voyant" width="220" align="right" />
+
+**Cadre d’app** : `AppShell` pose la barre latérale (et la barre du bas sur téléphone). Une entrée `bottom: true` (Réglages) se range en bas, au-dessus des sources ; `SidebarSection` se replie, avec un voyant qui résume ses `SourceRow` : vert si tout va bien, orange si une source est en retard, rouge si une est en erreur.
+
+<br clear="right"/>
 
 ## Ce qu'il fournit
 
@@ -18,7 +63,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.5.1/vibe-design-1.5.1.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.5.2/vibe-design-1.5.2.tgz
 ```
 
 `vite.config.ts` :
@@ -66,6 +111,16 @@ Le centre de contrôle type : à gauche un scan (`Panel` sans marge + `ScanBackd
 `AppShell` accepte des sous-pages (`children` d'une entrée, affichées sous elle dans sa section et en pastilles sur téléphone),
 des entrées rangées dans le menu « Plus » de la barre du bas (`mobile: 'more'`) ou en icône dans l'en-tête (`mobile: 'header'`),
 et les pages en `children` (sinon `<Outlet />`).
+
+## Ajouter une app
+
+Une fois l’app branchée : l’ajouter au tableau « Utilisé par » ci-dessus, et mettre dans son README, sous le titre, le badge de la version utilisée :
+
+```md
+[![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.5.2-0ea5e9)](https://github.com/AymericLeFeyer/vibe-design)
+```
+
+À chaque mise à jour de Vibe Design dans les apps, monter la version du badge et du tableau.
 
 ## Changer le design de toutes les apps
 
