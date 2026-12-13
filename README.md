@@ -18,7 +18,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.2.0/vibe-design-1.2.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.3.0/vibe-design-1.3.0.tgz
 ```
 
 `vite.config.ts` :
@@ -53,6 +53,13 @@ Une app déjà utilisée par d'autres peut proposer son ancien design à côté 
   sur ceux de Vibe Design pour le thème Vibe Design (exemple : People 2.0).
 
 Le mode clair / sombre (`data-theme`) est indépendant du thème de design.
+
+## Centres de contrôle (HUD)
+
+`HudPop` (fenêtre « // TITRE » avec crochets et état), `HudStat`, `StatusDot`, `Gauge` (cadran d'indice 0–100),
+`BriefTag` (pastille « En bref »), `ScanBackdrop` (grille et balayage d'un scan), `useDismiss`, `STATUS` / `STATUS_WORD` / `HudTone`.
+Le centre de contrôle type : à gauche un scan (`Panel` sans marge + `ScanBackdrop` + étiquettes `hud-tag` reliées par des traits),
+à droite `Panel title="En bref"` (des `BriefTag`, la première en pleine largeur) puis `Panel title="Indices"` (des `Gauge` sur 3 colonnes).
 
 ## Navigation
 
