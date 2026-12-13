@@ -23,6 +23,15 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**People**](https://github.com/AymericLeFeyer/people) | carnet de contacts, anniversaires et Noël | 1.5.2 |
 | [**Health**](https://github.com/AymericLeFeyer/health) | bague connectée, sorties, sommeil, alimentation, poids | 1.5.2 |
 | [**Screen Time**](https://github.com/AymericLeFeyer/screen-time) | temps d’écran du Mac, de l’iPhone, de la PS5 et de Plex | 1.5.2 |
+| [**Linktree admin**](https://github.com/AymericLeFeyer/linktree) | les liens du linktree AyLabs, publiés par commit | 1.5.2 |
+| [**Content Studio**](https://github.com/AymericLeFeyer/aylabs) | fiches vidéos et produits du site AyLabs | 1.5.2 |
+| [**Glance Admin**](https://github.com/AymericLeFeyer/glance-admin) | config du tableau de bord Glance et état des services | 1.5.2 |
+| [**AyBot**](https://github.com/AymericLeFeyer/aybot-discord) | relais des vidéos YouTube vers Discord | 1.5.2 |
+| [**Image Studio**](https://github.com/AymericLeFeyer/ai-image) | génération d’images par IA | 1.5.2 |
+| [**NFC Manager**](https://github.com/AymericLeFeyer/nfc-manager) | tags NFC qui déclenchent des actions | 1.5.2 |
+| [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.5.2 |
+| [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.5.2 |
+| [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.5.2 |
 
 Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.5.2-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
