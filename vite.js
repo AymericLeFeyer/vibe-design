@@ -1,0 +1,43 @@
+// Vibe Design — réglages Vite communs (JavaScript simple : Node ne retire pas les types sous node_modules).
+//
+//   import { vibeDesign } from 'vibe-design/vite';
+//   plugins: [react(), tailwindcss(), vibeDesign({ app: 'screen-time' })]
+//
+// - pose le thème (système, sombre ou clair) avant le premier rendu : pas de flash de la mauvaise couleur ;
+// - indique aux composants sous quel nom l'app range ses préférences (thème, périodes) sur l'appareil ;
+// - fait passer les sources TypeScript du design system par la compilation de l'app, avec un seul React.
+
+const DARK = '#05080d';
+const LIGHT = '#eef3f7';
+
+/**
+ * @param {{ app: string, themeKey?: string, storagePrefix?: string }} options
+ *   app : identifiant court de l'app ; themeKey (défaut « <app>-theme ») et storagePrefix (défaut « <app> »)
+ *   gardent les préférences déjà enregistrées quand une app existante passe au design system.
+ * @returns {import('vite').Plugin}
+ */
+export function vibeDesign({ app, themeKey = `${app}-theme`, storagePrefix = app }) {
+  const boot = `(function(){var d=document.documentElement;d.dataset.vibeTheme=${JSON.stringify(themeKey)};d.dataset.vibeStore=${JSON.stringify(storagePrefix)};`
+    + `try{var p=localStorage.getItem(${JSON.stringify(themeKey)})||'system';var k=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);`
+    + `d.dataset.theme=k?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',k?'${DARK}':'${LIGHT}')}catch(e){d.dataset.theme='dark'}})();`;
+  // un fichier à part plutôt qu'un script en ligne : les apps interdisent les scripts en ligne (CSP script-src 'self')
+  const FILE = 'vibe-theme.js';
+  return {
+    name: 'vibe-design',
+    configureServer(server) {
+      server.middlewares.use(`/${FILE}`, (_req, res) => { res.setHeader('Content-Type', 'text/javascript'); res.end(boot); });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: FILE, source: boot });
+    },
+    config: () => ({
+      optimizeDeps: { exclude: ['vibe-design'] },
+      resolve: { dedupe: ['react', 'react-dom', 'react-router', '@tanstack/react-query', 'sonner', 'lucide-react'] },
+    }),
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { name: 'theme-color', content: DARK }, injectTo: 'head-prepend' },
+      { tag: 'meta', attrs: { name: 'color-scheme', content: 'dark light' }, injectTo: 'head-prepend' },
+      { tag: 'script', attrs: { src: `/${FILE}` }, injectTo: 'head-prepend' },
+    ],
+  };
+}
