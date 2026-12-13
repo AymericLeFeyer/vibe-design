@@ -116,6 +116,9 @@
     @apply relative rounded-xl border border-line bg-panel/80 backdrop-blur-sm;
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hud) 5%, transparent), 0 10px 30px -15px var(--shadow);
   }
+  /* le flou d'arrière-plan fait de chaque panneau un plan à part : celui qu'on survole (ou qui a le focus) passe
+     devant ses voisins, pour que ses infobulles et fenêtres ne glissent pas sous le panneau suivant */
+  .panel:hover, .panel:focus-within { z-index: 5; }
   /* équerres aux coins, façon viseur */
   .panel::before, .panel::after {
     content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none; border-color: var(--hud); opacity: 0.55;

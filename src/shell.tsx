@@ -20,6 +20,8 @@ export interface NavItem {
   mobile?: 'bar' | 'header' | 'more';
   /** barre latérale : en bas de la liste, juste au-dessus du bloc des sources (Réglages) */
   bottom?: boolean;
+  /** barre latérale et menu « Plus » : sous-titre de la famille ; il s'affiche devant la première entrée d'une nouvelle famille */
+  group?: string;
   /** sous-pages, affichées sous l'entrée quand on est dans sa section (et en pastilles en haut de page sur téléphone) */
   children?: Omit<NavItem, 'children' | 'end'>[];
 }
@@ -59,6 +61,7 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-3" aria-label="Navigation principale">
           {[...nav.filter((n) => !n.bottom), ...nav.filter((n) => n.bottom)].map((n, i, all) => (
             <div key={n.to} className={cx('flex flex-col gap-0.5', n.bottom && !all[i - 1]?.bottom && 'mt-auto pt-3')}>
+              {n.group && n.group !== all[i - 1]?.group && <div className={cx('label px-3 pb-1 !text-[9.5px]', i > 0 && 'pt-3')}>{n.group}</div>}
               <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
                 <n.icon size={16} strokeWidth={1.8} />
                 {n.label}
@@ -127,8 +130,11 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
               <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="ml-auto text-muted hover:text-text"><X size={18} /></button>
             </div>
             <div className="grid gap-0.5">
-              {extra.map((n) => [n, ...(n.children ?? [])]).flat().map(({ to, label, icon: Icon }) => (
-                <NavLink key={to} to={to} className={({ isActive }) => sideLink(isActive)}><Icon size={16} strokeWidth={1.8} />{label}</NavLink>
+              {extra.map((n) => [n, ...(n.children ?? [])]).flat().map(({ to, label, icon: Icon, group }, i, all) => (
+                <div key={to} className="contents">
+                  {group && group !== all[i - 1]?.group && <div className={cx('label px-3 pb-1 !text-[9.5px]', i > 0 && 'pt-2')}>{group}</div>}
+                  <NavLink to={to} className={({ isActive }) => sideLink(isActive)}><Icon size={16} strokeWidth={1.8} />{label}</NavLink>
+                </div>
               ))}
             </div>
             {more && <div className="mt-3 space-y-3 border-t border-line pt-3">{more}</div>}
