@@ -32,6 +32,7 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.6.0 |
 | [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.6.0 |
 | [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.6.0 |
+| [**Dofus Farm**](https://github.com/AymericLeFeyer/dofus-farm) | kamas par heure des zones de farm Dofus | 1.6.0 |
 
 Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.6.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
