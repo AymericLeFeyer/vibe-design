@@ -32,9 +32,9 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.6.0 |
 | [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.6.0 |
 | [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.6.0 |
-| [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.6.0 |
+| [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.7.0 |
 
-Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.6.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
+Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.7.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
 ## En images
 
@@ -73,7 +73,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.6.0/vibe-design-1.6.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.7.0/vibe-design-1.7.0.tgz
 ```
 
 `vite.config.ts` :
@@ -128,7 +128,7 @@ et les pages en `children` (sinon `<Outlet />`).
 Une fois l’app branchée : l’ajouter au tableau « Utilisé par » ci-dessus, et mettre dans son README, sous le titre, le badge de la version utilisée :
 
 ```md
-[![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.6.0-0ea5e9)](https://github.com/AymericLeFeyer/vibe-design)
+[![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.7.0-0ea5e9)](https://github.com/AymericLeFeyer/vibe-design)
 ```
 
 À chaque mise à jour de Vibe Design dans les apps, monter la version du badge et du tableau.
