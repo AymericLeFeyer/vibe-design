@@ -119,7 +119,7 @@ Le centre de contrôle type : à gauche un scan (`Panel` sans marge + `ScanBackd
 ## Navigation
 
 `AppShell` accepte des sous-pages (`children` d'une entrée, affichées sous elle dans sa section et en pastilles sur téléphone),
-des sous-titres de famille (`group: 'Production'` : le titre s'affiche devant la première entrée de chaque famille, dans la barre latérale et le menu « Plus »),
+des sous-titres de famille (`group: 'Production'` : le titre s'affiche devant la première entrée de chaque famille, dans la barre latérale et le menu « Plus » ; dans la barre latérale, un clic sur le titre replie la famille, comme dans Creator Studio : le choix reste sur l'appareil et une famille repliée garde visible l'écran ouvert),
 des entrées rangées dans le menu « Plus » de la barre du bas (`mobile: 'more'`) ou en icône dans l'en-tête (`mobile: 'header'`),
 et les pages en `children` (sinon `<Outlet />`).
 

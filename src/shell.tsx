@@ -46,6 +46,15 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
   const extra = nav.filter((n) => n.mobile === 'more');
   const inside = (n: NavItem) => n.to !== '/' && (pathname === n.to || pathname.startsWith(n.to + '/'));
   const section = nav.find((n) => n.children?.length && inside(n));
+  // familles du menu repliées (barre latérale seulement), retenues sur l'appareil ; repliée, une famille garde visible l'écran ouvert
+  const foldKey = storeKey('nav:folded');
+  const [folded, setFolded] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(foldKey) ?? '[]'); } catch { return []; } });
+  const toggleFamily = (g: string) => setFolded((f) => {
+    const next = f.includes(g) ? f.filter((x) => x !== g) : [...f, g];
+    localStorage.setItem(foldKey, JSON.stringify(next));
+    return next;
+  });
+  const current = (n: NavItem) => (n.end || n.to === '/' ? pathname === n.to : inside(n));
   const sideLink = (active: boolean, sub?: boolean) => cx('group flex items-center gap-3 rounded-md px-3 text-sm transition', sub ? 'py-1.5 pl-10 text-[13px]' : 'py-2',
     active ? 'bg-hud/10 text-hud shadow-[inset_2px_0_0_var(--hud)]' : 'text-muted hover:bg-panel-2 hover:text-text');
   return (
@@ -61,11 +70,17 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-3" aria-label="Navigation principale">
           {[...nav.filter((n) => !n.bottom), ...nav.filter((n) => n.bottom)].map((n, i, all) => (
             <div key={n.to} className={cx('flex flex-col gap-0.5', n.bottom && !all[i - 1]?.bottom && 'mt-auto pt-3')}>
-              {n.group && n.group !== all[i - 1]?.group && <div className={cx('label px-3 pb-1 !text-[9.5px]', i > 0 && 'pt-3')}>{n.group}</div>}
-              <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
+              {n.group && n.group !== all[i - 1]?.group && (
+                <button type="button" onClick={() => toggleFamily(n.group!)} aria-expanded={!folded.includes(n.group)}
+                  className={cx('group/family label flex items-center gap-1.5 rounded-md px-3 pb-1 text-left !text-[9.5px] transition hover:!text-text', i > 0 && 'pt-3')}>
+                  <span>{n.group}</span>
+                  <ChevronDown size={12} className={cx('ml-auto transition-[transform,opacity]', folded.includes(n.group) ? '-rotate-90 opacity-100' : 'opacity-0 group-hover/family:opacity-100')} />
+                </button>
+              )}
+              {!(n.group && folded.includes(n.group) && !current(n)) && <NavLink to={n.to} end={n.end} className={({ isActive }) => sideLink(isActive && !(n.children?.length && section === n && pathname !== n.to))}>
                 <n.icon size={16} strokeWidth={1.8} />
                 {n.label}
-              </NavLink>
+              </NavLink>}
               {section === n && n.children!.map((c) => (
                 <NavLink key={c.to} to={c.to} className={({ isActive }) => sideLink(isActive, true)}>{c.label}</NavLink>
               ))}
