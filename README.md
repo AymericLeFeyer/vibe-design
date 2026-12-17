@@ -20,20 +20,21 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 
 | App | Ce qu’elle montre | Version |
 |---|---|---|
-| [**People**](https://github.com/AymericLeFeyer/people) | carnet de contacts, anniversaires et Noël | 1.5.2 |
-| [**Health**](https://github.com/AymericLeFeyer/health) | bague connectée, sorties, sommeil, alimentation, poids | 1.5.2 |
-| [**Screen Time**](https://github.com/AymericLeFeyer/screen-time) | temps d’écran du Mac, de l’iPhone, de la PS5 et de Plex | 1.5.2 |
-| [**Linktree admin**](https://github.com/AymericLeFeyer/linktree) | les liens du linktree AyLabs, publiés par commit | 1.6.0 |
-| [**Content Studio**](https://github.com/AymericLeFeyer/aylabs) | fiches vidéos et produits du site AyLabs | 1.6.0 |
-| [**Glance Admin**](https://github.com/AymericLeFeyer/glance-admin) | config du tableau de bord Glance et état des services | 1.6.0 |
-| [**AyBot**](https://github.com/AymericLeFeyer/aybot-discord) | relais des vidéos YouTube vers Discord | 1.6.0 |
-| [**Image Studio**](https://github.com/AymericLeFeyer/ai-image) | génération d’images par IA | 1.6.0 |
-| [**NFC Manager**](https://github.com/AymericLeFeyer/nfc-manager) | tags NFC qui déclenchent des actions | 1.6.0 |
-| [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.6.0 |
-| [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.6.0 |
-| [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.6.0 |
-| [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.7.0 |
-| [**QG AyLabs**](https://github.com/AymericLeFeyer/qg-aylabs) | l’équipe d’agents IA : le labo, le Standardiste, Telegram | 1.8.0 |
+| [**People**](https://github.com/AymericLeFeyer/people) | carnet de contacts, anniversaires et Noël | 1.9.0 |
+| [**Health**](https://github.com/AymericLeFeyer/health) | bague connectée, sorties, sommeil, alimentation, poids | 1.9.0 |
+| [**Screen Time**](https://github.com/AymericLeFeyer/screen-time) | temps d’écran du Mac, de l’iPhone, de la PS5 et de Plex | 1.9.0 |
+| [**Linktree admin**](https://github.com/AymericLeFeyer/linktree) | les liens du linktree AyLabs, publiés par commit | 1.9.0 |
+| [**Content Studio**](https://github.com/AymericLeFeyer/aylabs) | fiches vidéos et produits du site AyLabs | 1.9.0 |
+| [**Glance Admin**](https://github.com/AymericLeFeyer/glance-admin) | config du tableau de bord Glance et état des services | 1.9.0 |
+| [**AyBot**](https://github.com/AymericLeFeyer/aybot-discord) | relais des vidéos YouTube vers Discord | 1.9.0 |
+| [**Image Studio**](https://github.com/AymericLeFeyer/ai-image) | génération d’images par IA | 1.9.0 |
+| [**NFC Manager**](https://github.com/AymericLeFeyer/nfc-manager) | tags NFC qui déclenchent des actions | 1.9.0 |
+| [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.9.0 |
+| [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.9.0 |
+| [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.9.0 |
+| [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.9.0 |
+| [**Creator Studio**](https://github.com/AymericLeFeyer/aylabs-creator-studio) | production des vidéos AyLabs, de l’idée à la publication | 1.9.0 |
+| [**QG AyLabs**](https://github.com/AymericLeFeyer/qg-aylabs) | l’équipe d’agents IA : le labo, le Standardiste, Telegram | 1.9.0 |
 
 Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.9.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
