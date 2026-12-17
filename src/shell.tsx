@@ -34,8 +34,11 @@ export interface Brand { name: string; tagline: string; icon: string }
  * `actions` : boutons de l'en-tête sur téléphone (rafraîchir…).
  * `more` : contenu ajouté sous les liens du menu « Plus » sur téléphone (réglages d'affichage, déconnexion…).
  */
-export function AppShell({ brand, nav, sidebar, actions, more, children }: {
-  brand: Brand; nav: NavItem[]; sidebar?: ReactNode; actions?: ReactNode; more?: ReactNode; children?: ReactNode;
+export function AppShell({ brand, nav, sidebar, actions, more, bleed = false, children }: {
+  brand: Brand; nav: NavItem[]; sidebar?: ReactNode; actions?: ReactNode; more?: ReactNode;
+  /** page plein cadre (une scène, une carte) : ni marge ni largeur maximale, toute la hauteur sur grand écran */
+  bleed?: boolean;
+  children?: ReactNode;
 }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -108,7 +111,7 @@ export function AppShell({ brand, nav, sidebar, actions, more, children }: {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1400px] px-3 pb-28 pt-5 md:px-8 md:pb-10 md:pt-8">
+      <main className={bleed ? 'h-[calc(100dvh-4.5rem)] pb-[calc(4rem+env(safe-area-inset-bottom))] md:h-dvh md:pb-0' : 'mx-auto max-w-[1400px] px-3 pb-28 pt-5 md:px-8 md:pb-10 md:pt-8'}>
         {section && (
           <nav className="-mx-3 mb-4 flex gap-1.5 overflow-x-auto px-3 md:hidden" aria-label={section.label}>
             {section.children!.map((c) => (
