@@ -35,7 +35,7 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.7.0 |
 | [**QG AyLabs**](https://github.com/AymericLeFeyer/qg-aylabs) | l’équipe d’agents IA : le labo, le Standardiste, Telegram | 1.8.0 |
 
-Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.8.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
+Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.9.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
 ## En images
 
@@ -56,7 +56,7 @@ Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.i
 
 <img src=".github/assets/barre-laterale.png" alt="Barre latérale : menu, Réglages en bas, sources repliables avec voyant" width="220" align="right" />
 
-**Cadre d’app** : `AppShell` pose la barre latérale (et la barre du bas sur téléphone). Une entrée `bottom: true` (Réglages) se range en bas, au-dessus des sources ; `bleed` met la page en plein cadre (sans marge ni largeur maximale, toute la hauteur), pour une scène ou une carte ; `SidebarSection` se replie, avec un voyant qui résume ses `SourceRow` : vert si tout va bien, orange si une source est en retard, rouge si une est en erreur.
+**Cadre d’app** : `AppShell` pose la barre latérale (et la barre du bas sur téléphone). Une entrée `bottom: true` (Réglages) se range en bas, au-dessus des sources ; `bleed` met la page en plein cadre (sans marge ni largeur maximale, toute la hauteur), pour une scène ou une carte ; le bouton en bas de la barre la **replie** (choix retenu sur l’appareil) : logo seul, entrées réduites à leur icône (libellé au survol), titres de famille abrégés à 3 lettres (« PRO » pour Production), `SidebarSection` et `StatusRow` réduits à leur voyant ; `SidebarSection` se replie, avec un voyant qui résume ses `SourceRow` : vert si tout va bien, orange si une source est en retard, rouge si une est en erreur.
 
 <br clear="right"/>
 
@@ -74,7 +74,7 @@ Chaque app ne garde que ses couleurs de données (une famille = une couleur) et 
 ## Brancher une app
 
 ```bash
-npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.8.0/vibe-design-1.8.0.tgz
+npm install -D https://github.com/AymericLeFeyer/vibe-design/releases/download/v1.9.0/vibe-design-1.9.0.tgz
 ```
 
 `vite.config.ts` :
@@ -124,12 +124,14 @@ des sous-titres de famille (`group: 'Production'` : le titre s'affiche devant la
 des entrées rangées dans le menu « Plus » de la barre du bas (`mobile: 'more'`) ou en icône dans l'en-tête (`mobile: 'header'`),
 et les pages en `children` (sinon `<Outlet />`).
 
+Barre latérale repliée : rien à faire côté app, le bouton est en bas de la barre (à côté du thème) et rien ne change sur téléphone. Le contenu suit la largeur ; un élément fixe calé sur la barre (barre d’enregistrement…) utilise la variable `--vibe-side` (`md:left-(--vibe-side)` au lieu de `md:left-56`). Repliée, le contenu propre à l’app dans `sidebar` ne garde que ses icônes (les textes passent à taille nulle) : préférer `SidebarSection` / `StatusRow`, qui gardent leurs voyants.
+
 ## Ajouter une app
 
 Une fois l’app branchée : l’ajouter au tableau « Utilisé par » ci-dessus, et mettre dans son README, sous le titre, le badge de la version utilisée :
 
 ```md
-[![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.8.0-0ea5e9)](https://github.com/AymericLeFeyer/vibe-design)
+[![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.9.0-0ea5e9)](https://github.com/AymericLeFeyer/vibe-design)
 ```
 
 À chaque mise à jour de Vibe Design dans les apps, monter la version du badge et du tableau.
