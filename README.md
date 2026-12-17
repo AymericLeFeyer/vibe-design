@@ -35,6 +35,7 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.9.0 |
 | [**Creator Studio**](https://github.com/AymericLeFeyer/aylabs-creator-studio) | production des vidéos AyLabs, de l’idée à la publication | 1.9.0 |
 | [**QG AyLabs**](https://github.com/AymericLeFeyer/qg-aylabs) | l’équipe d’agents IA : le labo, le Standardiste, Telegram | 1.9.0 |
+| [**Projets**](https://github.com/AymericLeFeyer/projets) | projets, stories et tâches à dépiler, liés à Todo | 1.9.0 |
 
 Chaque app affiche dans son README un badge ![Vibe Design](https://img.shields.io/badge/Vibe%20Design-1.9.0-0ea5e9) avec la version qu’elle utilise, qui renvoie ici.
 
