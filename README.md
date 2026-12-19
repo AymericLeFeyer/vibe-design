@@ -29,6 +29,7 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**AyBot**](https://github.com/AymericLeFeyer/aybot-discord) | relais des vidéos YouTube vers Discord | 1.9.0 |
 | [**Image Studio**](https://github.com/AymericLeFeyer/ai-image) | génération d’images par IA | 1.9.0 |
 | [**NFC Manager**](https://github.com/AymericLeFeyer/nfc-manager) | tags NFC qui déclenchent des actions | 1.9.0 |
+| [**Money**](https://github.com/AymericLeFeyer/money) | la compta d’AyLabs tirée du grand livre d’Indy | 1.9.0 |
 | [**Montage Studio**](https://github.com/AymericLeFeyer/aylabs-remotion/tree/main/montage) | montage vidéo guidé par les agents du QG (DaVinci, Remotion, Creator Studio) | 1.9.0 |
 | [**Todo**](https://github.com/AymericLeFeyer/todo) | tâches du quotidien | 1.9.0 |
 | [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.9.0 |
