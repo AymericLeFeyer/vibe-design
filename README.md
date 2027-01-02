@@ -38,6 +38,7 @@ Un seul endroit pour changer le style de toutes les apps : thème « salle de co
 | [**Cadeaux**](https://github.com/AymericLeFeyer/wishlist) | console d’admin des listes de cadeaux | 1.9.0 |
 | [**Aynalytics**](https://github.com/AymericLeFeyer/aynalytics) | analytics des sites | 1.9.0 |
 | [**Dofus Kamas**](https://github.com/AymericLeFeyer/dofus-kamas) | kamas sur Dofus : farm par zone, brisage, craft FM revente | 1.9.0 |
+| [**Dofus Adventure Mode**](https://github.com/AymericLeFeyer/dofus-adventure-mode) | tous les donjons de Dofus en solo, au niveau du donjon | 1.9.0 |
 | [**Creator Studio**](https://github.com/AymericLeFeyer/aylabs-creator-studio) | production des vidéos AyLabs, de l’idée à la publication | 1.9.0 |
 | [**QG AyLabs**](https://github.com/AymericLeFeyer/qg-aylabs) | l’équipe d’agents IA : le labo, le Standardiste, Telegram | 1.9.0 |
 | [**Projets**](https://github.com/AymericLeFeyer/projets) | projets, stories et tâches à dépiler, liés à Todo | 1.9.0 |
